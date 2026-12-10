@@ -1,0 +1,7 @@
+.venv
+.env
+.git
+**/__pycache__
+data/*.duckdb
+data/raw/*.zip
+data/raw/*.xlsx
