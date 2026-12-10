@@ -216,7 +216,8 @@ with tab_ask:
                 "Who are the top 3 customers by total spend?", "Which product was returned the most?",
                 "What was our profit margin?"]
     cols = st.columns(len(examples))
-    clicked = next((e for c, e in zip(cols, examples) if c.button(e, use_container_width=True)), None)
+    pressed = [c.button(e, use_container_width=True) for c, e in zip(cols, examples)]  # draw every button
+    clicked = next((e for e, p in zip(examples, pressed) if p), None)
     question = st.chat_input("e.g. What share of revenue came from guest checkouts?") or clicked
 
     if "history" not in st.session_state:
