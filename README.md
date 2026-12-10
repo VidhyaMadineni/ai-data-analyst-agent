@@ -2,7 +2,9 @@
 
 Ask business questions in plain English and get answers backed by SQL, built on a retail sales warehouse with a dashboard, statistics and a sales forecast.
 
-![CI](https://github.com/VidhyaMadineni/ai-data-analyst-agent/actions/workflows/ci.yml/badge.svg)
+![CI](https://github.com/VidhyaMadineni/ai-data-analyst-agent/actions/workflows/ci.yml/badge.svg) [![Live demo](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://vidhya-ai-data-analyst.streamlit.app/)
+
+**Live demo: https://vidhya-ai-data-analyst.streamlit.app/**
 
 > "Which 5 countries outside the UK brought in the most revenue?"
 > → the agent writes a SQL query, a guardrail checks it is read-only, DuckDB runs it, and the agent explains the numbers it got back. The SQL is always shown.
