@@ -1,0 +1,125 @@
+{
+  "cleaning_rules": [
+    {
+      "rule": "drop exact duplicate lines",
+      "rows_before": 1067371,
+      "rows_after": 1033036,
+      "removed": 34335,
+      "note": "same invoice, product, qty, time and price twice"
+    },
+    {
+      "rule": "drop bad-debt adjustments",
+      "rows_before": 1033036,
+      "rows_after": 1033030,
+      "removed": 6,
+      "note": "invoices starting with 'A' are accounting entries"
+    },
+    {
+      "rule": "keep real products only",
+      "rows_before": 1033030,
+      "rows_after": 1027212,
+      "removed": 5818,
+      "note": "removes POST, DOT, M, BANK CHARGES, AMAZONFEE, TEST, gift vouchers"
+    },
+    {
+      "rule": "upper-case stock codes",
+      "rows_before": 1027212,
+      "rows_after": 1027212,
+      "removed": 0,
+      "note": "3,240 lines had a lower-case code variant of the same product (85123a -> 85123A)"
+    },
+    {
+      "rule": "move cancellations to the returns table",
+      "rows_before": 1027212,
+      "rows_after": 1009298,
+      "removed": 17914,
+      "note": "17,914 return lines kept separately"
+    },
+    {
+      "rule": "drop zero/negative quantity or price",
+      "rows_before": 1009298,
+      "rows_after": 1003337,
+      "removed": 5961,
+      "note": "stock write-offs and free samples, not sales"
+    },
+    {
+      "rule": "drop returns of products never sold in the period",
+      "rows_before": 17914,
+      "rows_after": 17893,
+      "removed": 21,
+      "note": "return lines only; the original sale is older than Dec 2009"
+    },
+    {
+      "rule": "keep sales with no customer ID as guest sales",
+      "rows_before": 1003337,
+      "rows_after": 1003337,
+      "removed": 0,
+      "note": "226,760 lines (22.6%) are guest checkouts: counted in revenue, excluded from customer metrics"
+    }
+  ],
+  "quality_checks": [
+    {
+      "check": "fact_sales rows = cleaned sales rows",
+      "expected": 1003337,
+      "got": 1003337,
+      "passed": true
+    },
+    {
+      "check": "fact_returns rows = cleaned return rows",
+      "expected": 17893,
+      "got": 17893,
+      "passed": true
+    },
+    {
+      "check": "revenue reconciles to cleaned data (pence)",
+      "expected": 1964383074,
+      "got": 1964383074.0,
+      "passed": true
+    },
+    {
+      "check": "no sales line without a product",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    },
+    {
+      "check": "no sales line without a date in dim_date",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    },
+    {
+      "check": "stock codes unique in dim_product",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    },
+    {
+      "check": "customer ids unique in dim_customer",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    },
+    {
+      "check": "no negative quantity or price in sales",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    },
+    {
+      "check": "sales view row count = fact_sales",
+      "expected": 0,
+      "got": 0,
+      "passed": true
+    }
+  ],
+  "table_rows": {
+    "dim_date": 761,
+    "dim_country": 43,
+    "dim_product": 4723,
+    "dim_customer": 5852,
+    "fact_sales": 1003337,
+    "fact_returns": 17893
+  },
+  "all_checks_passed": true
+}

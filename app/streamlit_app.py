@@ -4,13 +4,18 @@
 """
 import json
 import os
+import sys
+from pathlib import Path
 
 import plotly.express as px
 import plotly.graph_objects as go
 import streamlit as st
 
-from analyst import config
-from analyst.etl.load import to_df
+# Make `src/` importable when the package isn't pip-installed (e.g. Streamlit Community Cloud).
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from analyst import config  # noqa: E402
+from analyst.etl.load import to_df  # noqa: E402
 
 st.set_page_config(page_title="AI Data Analyst Agent", page_icon="📊", layout="wide")
 

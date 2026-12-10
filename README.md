@@ -102,7 +102,7 @@ The dashboard works without a key; only "Ask your data" needs one. You can also 
 }
 ```
 
-### Docker / Hugging Face Spaces
+### Docker
 
 ```bash
 docker build -t ai-data-analyst-agent .
