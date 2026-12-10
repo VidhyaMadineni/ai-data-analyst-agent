@@ -228,8 +228,11 @@ with tab_ask:
             with st.spinner("Thinking: writing SQL, checking it, running it..."):
                 out = ask(agent, question)
             st.session_state.history.insert(0, (question, out))
-        except NoLLMConfigured as e:
-            st.error(str(e))
+        except NoLLMConfigured:
+            st.warning("The AI agent needs an LLM key, and none is set on this server right now. "
+                       "Paste a free Groq key in the sidebar (console.groq.com → API Keys) to try it; "
+                       "it stays only in your browser session. The Overview, Forecast, Customers and "
+                       "Data quality tabs work without a key.")
         except Exception as e:  # provider rate limit / network
             st.error(f"The LLM call failed: {type(e).__name__}: {str(e)[:200]}")
 
